@@ -2731,13 +2731,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@walkcat/contracts@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "@walkcat/contracts@npm:1.0.1"
+"@walkcat/contracts@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@walkcat/contracts@npm:1.0.2"
   dependencies:
     "@nestjs/microservices": "npm:^11.1.24"
     rxjs: "npm:^7.8.2"
-  checksum: 10c0/ba38dd8704e725f19e8d42a0aaf764c39a5c59cfd332e1092e9d78ee3f336d7737d9da823385575ba61ed0261c1fc45e105cdaa5ea13cc1dbf065d584879471c
+  checksum: 10c0/d2385250c22a2cd5683498cfed105e35735ab8b5008226f731f5f0d185c1e0ef698fc8c2c2c13b80074e0547bbbbd15d07a0dc78a4de958bf18d9082dc5b2ee8
   languageName: node
   linkType: hard
 
@@ -2752,15 +2752,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@walkcat/passport@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "@walkcat/passport@npm:1.0.0"
+"@walkcat/passport@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@walkcat/passport@npm:1.0.2"
   dependencies:
     "@nestjs/common": "npm:^11.1.28"
     "@nestjs/core": "npm:^11.1.28"
     reflect-metadata: "npm:^0.2.2"
     txjs: "npm:^0.1.1"
-  checksum: 10c0/ba0bb3fa8c71cf3c40c7740bbcb3a939c2eadcff84a97409777b495a163bd75dcfa99cceddef6ecc0ab265303c841859fab1b0c82775da75c8b40db7012aa26d
+  checksum: 10c0/81e89e145b17966b35f6749861bcf9afa16fdd37911fe10728994c6234a22e2b8b0af2b25c9d53d54d6bccff679bb391a24ede79897f0149e02b8bf5026244a7
   languageName: node
   linkType: hard
 
@@ -3211,9 +3211,9 @@ __metadata:
     "@types/node": "npm:^22.10.7"
     "@types/supertest": "npm:^6.0.2"
     "@walkcat/common": "npm:^1.0.0"
-    "@walkcat/contracts": "npm:^1.0.1"
+    "@walkcat/contracts": "npm:^1.0.2"
     "@walkcat/core": "npm:^1.0.4"
-    "@walkcat/passport": "npm:^1.0.0"
+    "@walkcat/passport": "npm:^1.0.2"
     class-transformer: "npm:^0.5.1"
     class-validator: "npm:^0.15.1"
     eslint: "npm:^9.18.0"

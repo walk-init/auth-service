@@ -1,6 +1,8 @@
 import { Controller } from '@nestjs/common'
 import { GrpcMethod } from '@nestjs/microservices'
 import type {
+	RefreshTokenRequest,
+	RefreshTokenResponse,
 	SendOTPRequest,
 	SendOTPResponse,
 	VerifyOTPRequest,
@@ -22,5 +24,11 @@ export class AuthController {
 		request: VerifyOTPRequest
 	): Promise<VerifyOTPResponse> {
 		return this.authService.verifyOtp(request)
+	}
+	@GrpcMethod('AuthService', 'RefreshToken')
+	public async refreshToken(
+		request: RefreshTokenRequest
+	): Promise<RefreshTokenResponse> {
+		return this.authService.refreshToken(request)
 	}
 }

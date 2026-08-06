@@ -1,27 +1,40 @@
-import { combineHostPort } from '@grpc/grpc-js/build/src/uri-parser'
 import { Injectable } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 import { RpcException } from '@nestjs/microservices'
 import { Account } from '@prisma/generated/client'
 import { RpcStatus } from '@walkcat/common/dist/enums'
 import type {
+	RefreshTokenRequest,
+	RefreshTokenResponse,
 	SendOTPRequest,
 	SendOTPResponse,
-	VerifyOTPRequest,
-	VerifyOTPResponse
+	VerifyOTPRequest
 } from '@walkcat/contracts/gen/auth'
 import { PassportService } from '@walkcat/passport'
 
+import { type AllConfigs } from '@/config'
 import { OtpService } from '@/modules/otp/otp.service'
 
 import { AuthRepository } from './auth.repository'
 
 @Injectable()
 export class AuthService {
+	private readonly ACCESS_TTL: number
+	private readonly REFRESH_TTL: number
+
 	public constructor(
 		private readonly authRepository: AuthRepository,
 		private readonly otpService: OtpService,
-		private readonly passportService: PassportService
-	) {}
+		private readonly passportService: PassportService,
+		private readonly configService: ConfigService<AllConfigs>
+	) {
+		this.ACCESS_TTL = configService.getOrThrow('passport.accessTtl', {
+			infer: true
+		})
+		this.REFRESH_TTL = configService.getOrThrow('passport.refreshTtl', {
+			infer: true
+		})
+	}
 
 	public async sendOtp(data: SendOTPRequest): Promise<SendOTPResponse> {
 		const { identifier, type } = data
@@ -80,9 +93,35 @@ export class AuthService {
 				isEmailVerified: true
 			})
 		}
+		return this.generateTokens(account.id)
+	}
+	public async refreshToken(
+		data: RefreshTokenRequest
+	): Promise<RefreshTokenResponse> {
+		const { refreshToken } = data
+		const result = this.passportService.verify(refreshToken)
+		if (!result.valid) {
+			throw new RpcException({
+				code: RpcStatus.UNAUTHENTICATED,
+				details: 'Invalid refresh token or user not found'
+			})
+		}
+		return this.generateTokens(result.userId)
+	}
+
+	private generateTokens(accountId: string) {
+		const payload = accountId
+		const accessToken = this.passportService.generate(
+			payload,
+			this.ACCESS_TTL
+		)
+		const refreshToken = this.passportService.generate(
+			payload,
+			this.REFRESH_TTL
+		)
 		return {
-			accessToken: await this.passportService.generate(account.id, 9000),
-			refreshToken: await this.passportService.generate(account.id, 90000)
+			accessToken,
+			refreshToken
 		}
 	}
 }

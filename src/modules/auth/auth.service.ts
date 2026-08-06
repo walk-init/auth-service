@@ -1,3 +1,4 @@
+import { combineHostPort } from '@grpc/grpc-js/build/src/uri-parser'
 import { Injectable } from '@nestjs/common'
 import { RpcException } from '@nestjs/microservices'
 import { Account } from '@prisma/generated/client'
@@ -8,6 +9,7 @@ import type {
 	VerifyOTPRequest,
 	VerifyOTPResponse
 } from '@walkcat/contracts/gen/auth'
+import { PassportService } from '@walkcat/passport'
 
 import { OtpService } from '@/modules/otp/otp.service'
 
@@ -17,7 +19,8 @@ import { AuthRepository } from './auth.repository'
 export class AuthService {
 	public constructor(
 		private readonly authRepository: AuthRepository,
-		private readonly otpService: OtpService
+		private readonly otpService: OtpService,
+		private readonly passportService: PassportService
 	) {}
 
 	public async sendOtp(data: SendOTPRequest): Promise<SendOTPResponse> {
@@ -77,6 +80,9 @@ export class AuthService {
 				isEmailVerified: true
 			})
 		}
-		return { accessToken: 'accessToken', refreshToken: 'refreshToken' }
+		return {
+			accessToken: await this.passportService.generate(account.id, 9000),
+			refreshToken: await this.passportService.generate(account.id, 90000)
+		}
 	}
 }

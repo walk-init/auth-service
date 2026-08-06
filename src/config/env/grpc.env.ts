@@ -2,7 +2,7 @@ import { registerAs } from '@nestjs/config'
 
 import { validateEnvironmentVariables } from '@/shared/utils'
 
-import { GrpcInterface } from '../interfaces/grpc.interface'
+import type { GrpcInterface } from '../interfaces/grpc.interface'
 import { GrpcValidator } from '../validators'
 
 export const GRPC_ENV = registerAs<GrpcInterface>('grpc', () => {

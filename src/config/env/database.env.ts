@@ -2,7 +2,7 @@ import { registerAs } from '@nestjs/config'
 
 import { validateEnvironmentVariables } from '@/shared/utils/env'
 
-import { DatabaseInterface } from '../interfaces/database-interface'
+import type { DatabaseInterface } from '../interfaces/database-interface'
 import { DatabaseValidator } from '../validators/database.validator'
 
 export const DATABASE_ENV = registerAs<DatabaseInterface>('database', () => {

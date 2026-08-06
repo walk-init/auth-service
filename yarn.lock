@@ -1410,6 +1410,29 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@nestjs/common@npm:^11.1.28":
+  version: 11.1.28
+  resolution: "@nestjs/common@npm:11.1.28"
+  dependencies:
+    file-type: "npm:21.3.4"
+    iterare: "npm:1.2.1"
+    load-esm: "npm:1.0.3"
+    tslib: "npm:2.8.1"
+    uid: "npm:2.0.2"
+  peerDependencies:
+    class-transformer: ">=0.4.1"
+    class-validator: ">=0.13.2"
+    reflect-metadata: ^0.1.12 || ^0.2.0
+    rxjs: ^7.1.0
+  peerDependenciesMeta:
+    class-transformer:
+      optional: true
+    class-validator:
+      optional: true
+  checksum: 10c0/aaf9a773fd8523972c5f971e77b9809ebd6fab682a4b791599927b546501e17909947e68a2f97cf6d7a28ebef409765c8453f9ce45a61410e0fbdba58d3733bb
+  languageName: node
+  linkType: hard
+
 "@nestjs/config@npm:^4.0.4":
   version: 4.0.4
   resolution: "@nestjs/config@npm:4.0.4"
@@ -1449,6 +1472,33 @@ __metadata:
     "@nestjs/websockets":
       optional: true
   checksum: 10c0/e067bffa7d796074fe8177a6a1c3a388df397fea868e6932c3041d2c40e1aaa246b7727d9a73f0c3c54a047595ecd44c5e11ea6c331cd8203ff1b887043400da
+  languageName: node
+  linkType: hard
+
+"@nestjs/core@npm:^11.1.28":
+  version: 11.1.28
+  resolution: "@nestjs/core@npm:11.1.28"
+  dependencies:
+    fast-safe-stringify: "npm:2.1.1"
+    iterare: "npm:1.2.1"
+    path-to-regexp: "npm:8.4.2"
+    tslib: "npm:2.8.1"
+    uid: "npm:2.0.2"
+  peerDependencies:
+    "@nestjs/common": ^11.0.0
+    "@nestjs/microservices": ^11.0.0
+    "@nestjs/platform-express": ^11.0.0
+    "@nestjs/websockets": ^11.0.0
+    reflect-metadata: ^0.1.12 || ^0.2.0
+    rxjs: ^7.1.0
+  peerDependenciesMeta:
+    "@nestjs/microservices":
+      optional: true
+    "@nestjs/platform-express":
+      optional: true
+    "@nestjs/websockets":
+      optional: true
+  checksum: 10c0/691e4328fc7b428beb1cfe47fe5342f2abbf6cfb2bfb3fd76b0430cf7732b59f520c7599bbab2186c734f8be7b4abcdd805c0c846a337a65f822f547d5714fda
   languageName: node
   linkType: hard
 
@@ -2702,6 +2752,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@walkcat/passport@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@walkcat/passport@npm:1.0.0"
+  dependencies:
+    "@nestjs/common": "npm:^11.1.28"
+    "@nestjs/core": "npm:^11.1.28"
+    reflect-metadata: "npm:^0.2.2"
+    txjs: "npm:^0.1.1"
+  checksum: 10c0/ba0bb3fa8c71cf3c40c7740bbcb3a939c2eadcff84a97409777b495a163bd75dcfa99cceddef6ecc0ab265303c841859fab1b0c82775da75c8b40db7012aa26d
+  languageName: node
+  linkType: hard
+
 "@webassemblyjs/ast@npm:1.14.1, @webassemblyjs/ast@npm:^1.14.1":
   version: 1.14.1
   resolution: "@webassemblyjs/ast@npm:1.14.1"
@@ -3151,6 +3213,7 @@ __metadata:
     "@walkcat/common": "npm:^1.0.0"
     "@walkcat/contracts": "npm:^1.0.1"
     "@walkcat/core": "npm:^1.0.4"
+    "@walkcat/passport": "npm:^1.0.0"
     class-transformer: "npm:^0.5.1"
     class-validator: "npm:^0.15.1"
     eslint: "npm:^9.18.0"
@@ -7767,6 +7830,13 @@ __metadata:
   version: 2.8.1
   resolution: "tslib@npm:2.8.1"
   checksum: 10c0/9c4759110a19c53f992d9aae23aac5ced636e99887b51b9e61def52611732872ff7668757d4e4c61f19691e36f4da981cd9485e869b4a7408d689f6bf1f14e62
+  languageName: node
+  linkType: hard
+
+"txjs@npm:^0.1.1":
+  version: 0.1.1
+  resolution: "txjs@npm:0.1.1"
+  checksum: 10c0/fa0a56eb3783039b45e3115b7a74f1b5e5f03db6c560a7af2880e16b0a0783df3ee547dfd65c0b07a66ec7a2f27e0824c8bc5577dcacf3cc0bc88dcf72953251
   languageName: node
   linkType: hard
 

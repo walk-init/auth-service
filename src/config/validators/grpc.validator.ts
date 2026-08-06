@@ -1,4 +1,4 @@
-import { IsIP, IsNotEmpty, IsNumber, IsPort, IsString } from 'class-validator'
+import { IsIP, IsNotEmpty, IsNumber, IsString } from 'class-validator'
 
 export class GrpcValidator {
 	@IsString()

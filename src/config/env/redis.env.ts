@@ -2,7 +2,7 @@ import { registerAs } from '@nestjs/config'
 
 import { validateEnvironmentVariables } from '@/shared/utils/env'
 
-import { RedisInterface } from '../interfaces/redis.interface'
+import type { RedisInterface } from '../interfaces/redis.interface'
 import { RedisValidator } from '../validators/redis.validator'
 
 export const REDIS_ENV = registerAs<RedisInterface>('redis', () => {

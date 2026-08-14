@@ -14,6 +14,8 @@ model Account {
   phone String? @unique
   email String? @unique
 
+  role RoleName @default(USER) @map("role_name")
+
   isPhoneVerified Boolean @default(false) @map("is_phone_verified")
   isEmailVerified Boolean @default(false) @map("is_email_verified")
 
@@ -22,3 +24,10 @@ model Account {
 
   @@map("accounts")
 }
+
+enum RoleName {
+  USER
+  ADMIN
+  @@map("role_name")
+}
+

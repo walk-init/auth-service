@@ -2724,20 +2724,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@walkcat/common@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "@walkcat/common@npm:1.0.0"
-  checksum: 10c0/16b838a770c591206d8bd2eb53892d768d46a4beb629b7b2d49278d2a65ae518f8b3b58ee488fa4ff6185a293e333b2970b8a9bbc3db211b2d233101cb04e87b
+"@walkcat/common@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "@walkcat/common@npm:1.0.1"
+  checksum: 10c0/30967b89e4825ee807d7613dbe3dd51a53db7c8e4485ec5bd2feb37619cfb5e211a2982035438ee7112241dedc2fb9b88127c9ff33fa28e6275d297860c7da7c
   languageName: node
   linkType: hard
 
-"@walkcat/contracts@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "@walkcat/contracts@npm:1.0.2"
+"@walkcat/contracts@npm:^1.0.5":
+  version: 1.0.5
+  resolution: "@walkcat/contracts@npm:1.0.5"
   dependencies:
     "@nestjs/microservices": "npm:^11.1.24"
     rxjs: "npm:^7.8.2"
-  checksum: 10c0/d2385250c22a2cd5683498cfed105e35735ab8b5008226f731f5f0d185c1e0ef698fc8c2c2c13b80074e0547bbbbd15d07a0dc78a4de958bf18d9082dc5b2ee8
+  checksum: 10c0/a1e03d20fa7b809d1ffcaacda013ff757841cecce853e74da21558a712d7f288dd0d924462404cc00bdb72ffecf1372f67b6d083e9740ab955834fc6cd2f6c49
   languageName: node
   linkType: hard
 
@@ -3210,8 +3210,8 @@ __metadata:
     "@types/jest": "npm:^30.0.0"
     "@types/node": "npm:^22.10.7"
     "@types/supertest": "npm:^6.0.2"
-    "@walkcat/common": "npm:^1.0.0"
-    "@walkcat/contracts": "npm:^1.0.2"
+    "@walkcat/common": "npm:^1.0.1"
+    "@walkcat/contracts": "npm:^1.0.5"
     "@walkcat/core": "npm:^1.0.4"
     "@walkcat/passport": "npm:^1.0.2"
     class-transformer: "npm:^0.5.1"

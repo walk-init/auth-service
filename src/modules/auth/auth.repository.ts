@@ -34,14 +34,4 @@ export class AuthRepository {
 			data
 		})
 	}
-
-	public async updateAccount(
-		id: string,
-		data: AccountUpdateInput
-	): Promise<Account> {
-		return this.prisma.account.update({
-			where: { id },
-			data
-		})
-	}
 }

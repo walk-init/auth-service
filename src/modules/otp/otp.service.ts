@@ -12,7 +12,7 @@ export class OtpService {
 	public async sendOtp(
 		identifier: string,
 		type: 'phone' | 'email'
-	): Promise<string> {
+	): Promise<{ code: string; hash: string }> {
 		const { code, hash } = this.generateOtpCode()
 		await this.redisService.set(
 			`otp:${type}:${identifier}`,
@@ -21,7 +21,7 @@ export class OtpService {
 			60 * 5
 		)
 
-		return code
+		return { code, hash }
 	}
 
 	public async verifyOtp(

@@ -14,6 +14,7 @@ import { PassportService } from '@walkcat/passport'
 
 import { type AllConfigs } from '@/config'
 import { OtpService } from '@/modules/otp/otp.service'
+import { UserRepository } from '@/shared/repositories'
 
 import { AuthRepository } from './auth.repository'
 
@@ -26,7 +27,8 @@ export class AuthService {
 		private readonly authRepository: AuthRepository,
 		private readonly otpService: OtpService,
 		private readonly passportService: PassportService,
-		private readonly configService: ConfigService<AllConfigs>
+		private readonly configService: ConfigService<AllConfigs>,
+		private readonly userRepository: UserRepository
 	) {
 		this.ACCESS_TTL = configService.getOrThrow('passport.accessTtl', {
 			infer: true
@@ -41,10 +43,9 @@ export class AuthService {
 		let account: Account | null
 
 		if (type === 'phone') {
-			account =
-				await this.authRepository.findUserByPhoneNumber(identifier)
+			account = await this.userRepository.FindByPhone(identifier)
 		} else {
-			account = await this.authRepository.findUserByEmail(identifier)
+			account = await this.userRepository.FindByEmail(identifier)
 		}
 		if (!account) {
 			account = await this.authRepository.createAccountOtp({
@@ -72,10 +73,9 @@ export class AuthService {
 		let account: Account | null
 
 		if (type === 'phone') {
-			account =
-				await this.authRepository.findUserByPhoneNumber(identifier)
+			account = await this.userRepository.FindByPhone(identifier)
 		} else {
-			account = await this.authRepository.findUserByEmail(identifier)
+			account = await this.userRepository.FindByEmail(identifier)
 		}
 		if (!account) {
 			throw new RpcException({
@@ -84,12 +84,12 @@ export class AuthService {
 			})
 		}
 		if (type === 'phone' && !account.isPhoneVerified) {
-			await this.authRepository.updateAccount(account.id, {
+			await this.userRepository.updateAccount(account.id, {
 				isPhoneVerified: true
 			})
 		}
 		if (type === 'email' && !account.isEmailVerified) {
-			await this.authRepository.updateAccount(account.id, {
+			await this.userRepository.updateAccount(account.id, {
 				isEmailVerified: true
 			})
 		}

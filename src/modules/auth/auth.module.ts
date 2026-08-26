@@ -4,6 +4,7 @@ import { PassportModule } from '@walkcat/passport'
 
 import { getPassportConfig } from '@/config'
 import { OtpService } from '@/modules/otp/otp.service'
+import { UserRepository } from '@/shared/repositories/user.repository'
 
 import { AuthController } from './auth.controller'
 import { AuthRepository } from './auth.repository'
@@ -17,6 +18,6 @@ import { AuthService } from './auth.service'
 		})
 	],
 	controllers: [AuthController],
-	providers: [AuthService, AuthRepository, OtpService]
+	providers: [AuthService, AuthRepository, OtpService, UserRepository]
 })
 export class AuthModule {}

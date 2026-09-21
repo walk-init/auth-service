@@ -6,9 +6,10 @@ import type { AllConfigs } from '../interfaces'
 export function getPassportConfig(
 	configService: ConfigService<AllConfigs>
 ): PassportOptions {
-	const secretKey = configService.getOrThrow('passport.secretKey', {
+	const { secretKey } = configService.getOrThrow('passport', {
 		infer: true
 	})
+
 	return {
 		secretKey
 	}

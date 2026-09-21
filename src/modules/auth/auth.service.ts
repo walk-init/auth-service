@@ -13,6 +13,7 @@ import type {
 import { PassportService } from '@walkcat/passport'
 
 import { type AllConfigs } from '@/config'
+import { MessagingService } from '@/infrastructure/messaging/messaging.service'
 import { OtpService } from '@/modules/otp/otp.service'
 import { UserRepository } from '@/shared/repositories'
 
@@ -28,7 +29,8 @@ export class AuthService {
 		private readonly otpService: OtpService,
 		private readonly passportService: PassportService,
 		private readonly configService: ConfigService<AllConfigs>,
-		private readonly userRepository: UserRepository
+		private readonly userRepository: UserRepository,
+		private readonly messagingService: MessagingService
 	) {
 		this.ACCESS_TTL = configService.getOrThrow('passport.accessTtl', {
 			infer: true
@@ -53,11 +55,17 @@ export class AuthService {
 				email: type === 'email' ? identifier : undefined
 			})
 		}
-		const code = await this.otpService.sendOtp(
+		const { code } = await this.otpService.sendOtp(
 			identifier,
 			type as 'phone' | 'email'
 		)
-		console.log(`Code sent to ${identifier} with code ${code}`)
+
+		await this.messagingService.sendOtpRequested({
+			identifier,
+			type,
+			code
+		})
+
 		return { ok: true }
 	}
 

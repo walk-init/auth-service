@@ -19,7 +19,7 @@ export function validateEnvironmentVariables<T extends object>(
 				error =>
 					`\nError in ${error.property}` +
 					Object.values(error.constraints ?? {})
-						.map((key, value) => ` - ${key}: ${value}`)
+						.map(message => ` - ${message}`)
 						.join('\n')
 			)
 			.join('\n')

@@ -9,6 +9,9 @@ export const GRPC_ENV = registerAs<GrpcInterface>('grpc', () => {
 	const env = validateEnvironmentVariables(process.env, GrpcValidator)
 	return {
 		host: env.GRPC_HOST,
-		port: env.GRPC_PORT
+		port: env.GRPC_PORT,
+		clients: {
+			users: env.USERS_GRPC_URL
+		}
 	}
 })

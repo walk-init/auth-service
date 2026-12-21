@@ -8,19 +8,18 @@ import { grpcPackage, protoOptions, protoPath } from './grpc.options'
 
 export function createGrpcServer(
 	app: INestApplication,
-	configGrpc: ConfigService<AllConfigs>
+	config: ConfigService<AllConfigs>
 ) {
-	const { host, port } = configGrpc.getOrThrow('grpc', { infer: true })
+	const host = config.get('grpc.host', { infer: true })
+	const port = config.get('grpc.port', { infer: true })
 
 	app.connectMicroservice<MicroserviceOptions>({
 		transport: Transport.GRPC,
 		options: {
 			package: grpcPackage,
-			protoPath: protoPath,
+			protoPath,
 			url: `${host}:${port}`,
 			loader: protoOptions
 		}
 	})
-
-	console.log(`Auth service is running on ${host}:${port}`)
 }

@@ -17,6 +17,8 @@ import { MessagingService } from '@/infrastructure/messaging/messaging.service'
 import { OtpService } from '@/modules/otp/otp.service'
 import { UserRepository } from '@/shared/repositories'
 
+import { UsersClientGrpc } from '../users/users.grpc'
+
 import { AuthRepository } from './auth.repository'
 
 @Injectable()
@@ -30,7 +32,8 @@ export class AuthService {
 		private readonly passportService: PassportService,
 		private readonly configService: ConfigService<AllConfigs>,
 		private readonly userRepository: UserRepository,
-		private readonly messagingService: MessagingService
+		private readonly messagingService: MessagingService,
+		private readonly usersClientGrpc: UsersClientGrpc
 	) {
 		this.ACCESS_TTL = configService.getOrThrow('passport.accessTtl', {
 			infer: true
@@ -65,6 +68,7 @@ export class AuthService {
 			type,
 			code
 		})
+		console.log('code', code)
 
 		return { ok: true }
 	}
@@ -101,6 +105,11 @@ export class AuthService {
 				isEmailVerified: true
 			})
 		}
+
+		await this.usersClientGrpc.create({
+			id: account.id
+		})
+
 		return this.generateTokens(account.id)
 	}
 	public async refreshToken(

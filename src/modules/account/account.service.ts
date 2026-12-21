@@ -16,6 +16,7 @@ import {
 	RoleName
 } from '@walkcat/contracts/gen/account'
 
+import { MessagingService } from '@/infrastructure/messaging/messaging.service'
 import { UserRepository } from '@/shared/repositories'
 
 import { OtpService } from '../otp/otp.service'
@@ -25,6 +26,7 @@ import { AccountRepository } from './account.repository'
 @Injectable()
 export class AccountService {
 	public constructor(
+		private readonly messagingService: MessagingService,
 		private readonly accountRepository: AccountRepository,
 		private readonly userRepository: UserRepository,
 		private readonly otpService: OtpService
@@ -71,7 +73,12 @@ export class AccountService {
 		}
 
 		const { code, hash } = await this.otpService.sendOtp(email, 'email')
-		console.log('InitEmailChange: ', email, 'with code', code)
+
+		await this.messagingService.sendEmailChanged({
+			email: email,
+			code: code
+		})
+
 		await this.accountRepository.upsertPendingChange({
 			accountId: userId,
 			type: ContactType.EMAIL,
@@ -133,7 +140,12 @@ export class AccountService {
 		}
 
 		const { code, hash } = await this.otpService.sendOtp(phone, 'phone')
-		console.log('InitPhoneChange: ', phone, 'with code', code)
+
+		await this.messagingService.sendPhoneChanged({
+			phone: phone,
+			code: code
+		})
+
 		await this.accountRepository.upsertPendingChange({
 			accountId: userId,
 			type: ContactType.PHONE,
@@ -146,7 +158,7 @@ export class AccountService {
 
 	public async confirmPhoneChange(
 		request: ConfirmPhoneChangeRequest
-	): Promise<ConfirmEmailChangeResponse> {
+	): Promise<ConfirmPhoneChangeResponse> {
 		const { userId, code, phone } = request
 		const pending = await this.accountRepository.findPendingChange(
 			userId,

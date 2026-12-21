@@ -9,4 +9,8 @@ export class GrpcValidator {
 	@IsNumber()
 	@IsNotEmpty()
 	public GRPC_PORT: number
+
+	@IsString()
+	@IsNotEmpty()
+	public USERS_GRPC_URL: string
 }

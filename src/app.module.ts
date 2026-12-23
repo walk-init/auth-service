@@ -18,6 +18,11 @@ import { UsersModule } from './modules/users/users.module'
 	imports: [
 		ConfigModule.forRoot({
 			isGlobal: true,
+			envFilePath: [
+				`.env.${process.env.NODE_ENV}.local`,
+				`.env.${process.env.NODE_ENV}`,
+				`.env`
+			],
 			load: [GRPC_ENV, DATABASE_ENV, REDIS_ENV, PASSPORT_ENV, RMQ_ENV],
 			expandVariables: true
 		}),

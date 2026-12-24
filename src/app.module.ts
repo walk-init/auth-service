@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 
-import { GRPC_ENV } from './config'
-import { DATABASE_ENV } from './config'
-import { REDIS_ENV } from './config'
-import { PASSPORT_ENV } from './config'
-import { RMQ_ENV } from './config'
+import {
+	DATABASE_ENV,
+	GRPC_ENV,
+	PASSPORT_ENV,
+	REDIS_ENV,
+	RMQ_ENV
+} from './config'
 import { MessagingModule } from './infrastructure/messaging/messaging.module'
 import { PrismaModule } from './infrastructure/prisma/prisma.module'
 import { RedisModule } from './infrastructure/redis/redis.module'

@@ -9,11 +9,13 @@ services:
             dockerfile: Dockerfile
         restart: always
         env_file:
-            - .env
+            - .env.production.local
         ports:
             - 50051:50051
         networks:
             - walkcat-network
+        expose:
+            - '9101'
 networks:
     walkcat-network:
         external: true

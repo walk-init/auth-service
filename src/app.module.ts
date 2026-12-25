@@ -15,6 +15,7 @@ import { AccountModule } from './modules/account/account.module'
 import { AuthModule } from './modules/auth/auth.module'
 import { OtpModule } from './modules/otp/otp.module'
 import { UsersModule } from './modules/users/users.module'
+import { MetricsModule } from './observability/metrics/metrics.module'
 
 @Module({
 	imports: [
@@ -31,6 +32,7 @@ import { UsersModule } from './modules/users/users.module'
 		PrismaModule,
 		RedisModule,
 		MessagingModule,
+		MetricsModule,
 		AuthModule,
 		OtpModule,
 		AccountModule,
